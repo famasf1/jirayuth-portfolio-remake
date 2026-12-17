@@ -1,5 +1,3 @@
-export const load = () => {
-	return {
-		title: 'About | My Portfolio'
-	};
-};
+import { aboutPageMeta } from '$lib/metadata';
+
+export const load = () => aboutPageMeta();

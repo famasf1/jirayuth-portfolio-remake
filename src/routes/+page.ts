@@ -1,5 +1,3 @@
-export const load = () => {
-	return {
-		title: 'Home | My Portfolio'
-	};
-};
+import { homePageMeta } from '$lib/metadata';
+
+export const load = () => homePageMeta();

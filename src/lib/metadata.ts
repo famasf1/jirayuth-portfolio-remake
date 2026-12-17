@@ -1,16 +1,23 @@
-export const homePageMeta = {
-	title: 'Home | My Portfolio',
-	description: 'Welcome to my portfolio website'
-};
-export const aboutPageMeta = {
-	title: 'About | My Portfolio',
-	description: 'Learn more about me'
-};
-export const projectsPageMeta = {
-	title: 'Projects | My Portfolio',
-	description: 'View my work and projects'
-};
-export const contactPageMeta = {
-	title: 'Contact | My Portfolio',
-	description: 'Get in touch with me'
-};
+import { m } from '$lib/paraglide/messages.js';
+
+export const siteName = 'Jirayuth';
+
+export const homePageMeta = () => ({
+	title: m.meta_home_title(),
+	description: m.meta_home_description()
+});
+
+export const aboutPageMeta = () => ({
+	title: m.meta_about_title(),
+	description: m.meta_about_description()
+});
+
+export const projectsPageMeta = () => ({
+	title: m.meta_projects_title(),
+	description: m.meta_projects_description()
+});
+
+export const contactPageMeta = () => ({
+	title: m.meta_contact_title(),
+	description: m.meta_contact_description()
+});

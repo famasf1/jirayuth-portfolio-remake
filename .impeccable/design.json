@@ -1,0 +1,98 @@
+{
+	"schemaVersion": 2,
+	"generatedAt": "2026-12-07T10:30:00Z",
+	"title": "Design System: Jirayuth Portfolio",
+	"extensions": {
+		"colorMeta": {
+			"background": { "role": "neutral", "displayName": "Near-Black Graphite" },
+			"foreground": { "role": "neutral", "displayName": "Pale Type" },
+			"muted-foreground": { "role": "neutral", "displayName": "Mineral Gray" },
+			"folio-panel": { "role": "neutral", "displayName": "Raised Graphite" },
+			"folio-selected": { "role": "neutral", "displayName": "Smoked Green" },
+			"folio-rule": { "role": "neutral", "displayName": "Section Rule" },
+			"folio-control-rule": { "role": "neutral", "displayName": "Control Boundary" },
+			"folio-mark": { "role": "primary", "displayName": "Lichen" }
+		},
+		"typographyMeta": {
+			"display": { "displayName": "Route Title", "purpose": "Plain-spoken page headings." },
+			"case-title": {
+				"displayName": "Case Study",
+				"purpose": "Mobile Check and Vendor Portal engineering cases."
+			},
+			"group-title": { "displayName": "Section Heading", "purpose": "Home and Projects indexes." },
+			"entry-title": {
+				"displayName": "Secondary Case",
+				"purpose": "QR Document Tracker and iCare."
+			}
+		},
+		"breakpoints": [
+			{ "name": "folio-split", "value": "48rem" },
+			{ "name": "evidence-split", "value": "64rem" }
+		]
+	},
+	"components": [
+		{
+			"name": "Primary navigation",
+			"kind": "nav",
+			"description": "Text links with the current route selected. The masthead and language control wrap without hiding routes.",
+			"html": "<nav class=\"ds-nav\" aria-label=\"Primary\"><a href=\"/projects\" aria-current=\"page\">Projects</a><a href=\"/about\">About</a><a href=\"/contact\">Contact</a></nav>",
+			"css": ".ds-nav{display:flex;flex-wrap:wrap;gap:0 1.2rem;background:var(--background,#111417);font:400 1rem/1.5 var(--font-sans,Barlow,'Trebuchet MS',sans-serif)}.ds-nav a{display:inline-flex;align-items:center;min-block-size:2.75rem;color:var(--muted-foreground,#a3aeae);text-decoration:none}.ds-nav a:hover,.ds-nav a[aria-current=page]{color:var(--foreground,#e3e6e2);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em}.ds-nav a:focus-visible{outline:2px solid var(--folio-mark,#adc1b5);outline-offset:4px}"
+		},
+		{
+			"name": "Work index link",
+			"kind": "nav",
+			"refersTo": "index-link",
+			"description": "A direct case link with an arrow. The same row style links from Home to Projects.",
+			"html": "<a class=\"ds-index\" href=\"#vendor-portal\"><span>Vendor portal</span><svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M8 2.5v10.75M4 9.25l4 4 4-4\" stroke=\"currentColor\" stroke-width=\"1.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a>",
+			"css": ".ds-index{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-block-size:2.75rem;padding-block:.65rem;border-block-start:1px solid var(--folio-rule,#343c3e);background:var(--background,#111417);color:var(--foreground,#e3e6e2);font:400 1rem/1.22 var(--font-sans,Barlow,'Trebuchet MS',sans-serif);text-decoration:none}.ds-index svg{flex:none;color:var(--folio-mark,#adc1b5)}.ds-index:hover{color:var(--folio-mark,#adc1b5)}.ds-index:hover span{text-decoration:underline;text-underline-offset:.22em}.ds-index:focus-visible{outline:2px solid var(--folio-mark,#adc1b5);outline-offset:4px}"
+		},
+		{
+			"name": "Engineering decision",
+			"kind": "custom",
+			"description": "A decision title paired with its implementation explanation and concrete evidence.",
+			"html": "<section class=\"ds-decision\"><h4>Trust the evidence, not a guessed IMEI</h4><div><p>The scan parser combines barcode and OCR candidates, validates and deduplicates them, and asks for a crop when several valid candidates remain ambiguous.</p><p class=\"ds-proof\"><strong>Evidence.</strong> Parser tests cover labeled IMEI 1, multiline OCR, ambiguity, duplicates, and invalid candidates.</p></div></section>",
+			"css": ".ds-decision{display:grid;gap:.65rem 2rem;padding-block:1.3rem;border-block-start:1px solid var(--folio-rule,#343c3e);background:var(--background,#111417);color:var(--foreground,#e3e6e2);font:400 1rem/1.5 var(--font-sans,Barlow,'Trebuchet MS',sans-serif)}.ds-decision h4{max-inline-size:30ch;font-size:clamp(1.15rem,2vw,1.45rem);font-weight:600;line-height:1.25}.ds-decision div{max-inline-size:68ch}.ds-decision p+p{margin-block-start:.75rem}.ds-proof{color:var(--muted-foreground,#a3aeae)}.ds-proof strong{color:var(--foreground,#e3e6e2)}@media(min-width:64rem){.ds-decision{grid-template-columns:minmax(14rem,.65fr) minmax(0,1.35fr)}}"
+		},
+		{
+			"name": "Language control",
+			"kind": "button",
+			"description": "Native English and Thai buttons with an explicit pressed state.",
+			"html": "<div class=\"ds-language\" role=\"group\" aria-label=\"Language\"><button type=\"button\" aria-pressed=\"true\">English</button><button type=\"button\" aria-pressed=\"false\">ไทย</button></div>",
+			"css": ".ds-language{display:flex;gap:.2rem}.ds-language button{min-inline-size:2.75rem;min-block-size:2.75rem;padding-inline:.45rem;border-block-end:2px solid transparent;background:transparent;color:var(--muted-foreground,#a3aeae);font:400 .875rem/1.5 var(--font-sans,Barlow,'Trebuchet MS',sans-serif);cursor:pointer}.ds-language button:hover{color:var(--foreground,#e3e6e2)}.ds-language button[aria-pressed=true]{border-block-end-color:var(--folio-mark,#adc1b5);color:var(--folio-mark,#adc1b5)}.ds-language button:focus-visible{outline:2px solid var(--folio-mark,#adc1b5);outline-offset:2px}@media(forced-colors:active){.ds-language button[aria-pressed=true]{border-block-end-color:Highlight}.ds-language button:focus-visible{outline-color:Highlight}}"
+		}
+	],
+	"narrative": {
+		"northStar": "The Low-Lit Folio",
+		"overview": "Large, plain-spoken type on near-black graphite. Home provides a concise entry; detailed Projects cases prove engineering judgment through decisions and evidence.",
+		"keyCharacteristics": [
+			"Near-black graphite, pale Barlow type, and a restrained lichen accent.",
+			"Readable English and Thai case studies with shared URLs and persistent language choice.",
+			"Concrete engineering decisions, proof, authorship, and maintenance status without invented outcomes."
+		],
+		"rules": [
+			{
+				"name": "The Small Marks Rule",
+				"body": "Reserve the accent for navigation, focus, disciplines, and selection.",
+				"section": "colors"
+			},
+			{
+				"name": "Evidence Before Decoration",
+				"body": "Use engineering content to distinguish cases; do not substitute diagrams or stack badges.",
+				"section": "typography"
+			},
+			{
+				"name": "Flat Interface",
+				"body": "Use spacing, tone, and rules, not floating shadows.",
+				"section": "elevation"
+			}
+		],
+		"dos": [
+			"Keep both lead cases detailed and directly reachable.",
+			"Disclose hand-built work, AI assistance, maintenance, and non-production status."
+		],
+		"donts": [
+			"Do not use matching bright media boxes or nested cards.",
+			"Do not present diagrams as app screens or invent outcomes."
+		]
+	}
+}

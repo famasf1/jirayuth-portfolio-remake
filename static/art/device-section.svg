@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="600" viewBox="0 0 920 600">
+  <defs>
+    <linearGradient id="base" x1="0%" y1="90%" x2="100%" y2="10%">
+      <stop stop-color="#14191b"/>
+      <stop offset=".47" stop-color="#202829"/>
+      <stop offset=".8" stop-color="#30393b"/>
+      <stop offset="1" stop-color="#161b1e"/>
+    </linearGradient>
+    <linearGradient id="middle" x1="0%" y1="72%" x2="100%" y2="25%">
+      <stop stop-color="#171c1f"/>
+      <stop offset=".44" stop-color="#354145"/>
+      <stop offset=".77" stop-color="#3e494a"/>
+      <stop offset="1" stop-color="#202629"/>
+    </linearGradient>
+    <linearGradient id="face" x1="8%" y1="76%" x2="98%" y2="14%">
+      <stop stop-color="#1c2326"/>
+      <stop offset=".38" stop-color="#2f3b3e"/>
+      <stop offset=".63" stop-color="#232c2f"/>
+      <stop offset="1" stop-color="#12181b"/>
+    </linearGradient>
+    <linearGradient id="bevel" x1="0%" y1="100%" x2="92%" y2="18%">
+      <stop stop-color="#283136"/>
+      <stop offset=".34" stop-color="#596d71"/>
+      <stop offset=".59" stop-color="#97a8a6"/>
+      <stop offset=".8" stop-color="#586c70"/>
+      <stop offset="1" stop-color="#323d42"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0%" y1="96%" x2="100%" y2="4%">
+      <stop stop-color="#2c3d42"/>
+      <stop offset=".31" stop-color="#8ca1a0"/>
+      <stop offset=".57" stop-color="#b1bebb"/>
+      <stop offset=".84" stop-color="#6a7c7e"/>
+      <stop offset="1" stop-color="#465255"/>
+    </linearGradient>
+    <linearGradient id="seam" x1="0%" y1="88%" x2="100%" y2="12%">
+      <stop stop-color="#30383a"/>
+      <stop offset=".41" stop-color="#60786d"/>
+      <stop offset=".65" stop-color="#74877e"/>
+      <stop offset="1" stop-color="#2e383a"/>
+    </linearGradient>
+    <linearGradient id="return" x1="0%" y1="100%" x2="100%" y2="10%">
+      <stop stop-color="#232b2f" stop-opacity=".25"/>
+      <stop offset=".53" stop-color="#718486" stop-opacity=".54"/>
+      <stop offset="1" stop-color="#36484c" stop-opacity=".2"/>
+    </linearGradient>
+  </defs>
+  <path fill="#0d1012" d="M153 458 445 564 816 228 537 133z"/>
+  <path fill="#171d20" d="m552 115 259 89v9L433 554l-281-94v-10z"/>
+  <path fill="url(#base)" d="m552 115 259 89-378 340-281-94z"/>
+  <path fill="none" stroke="#51605f" stroke-width="1.3" d="m152 450 281 94 378-340"/>
+  <path fill="#0e1214" d="m492 100 275 93v13L380 546l-273-99v-12z"/>
+  <path fill="url(#middle)" d="m492 100 275 93-387 340-273-98z"/>
+  <path fill="#26302e" d="m490 109 270 91-24 22-268-92z"/>
+  <path fill="none" stroke="url(#seam)" stroke-width="2" d="m107 435 273 98 387-340"/>
+  <path fill="#1c2326" d="m128 375 280 97 372-326v10L408 485l-280-98z"/>
+  <path fill="url(#bevel)" d="m408 472 372-326v5L408 477z"/>
+  <path fill="url(#face)" d="m506 50 274 96-372 326-280-97z"/>
+  <path fill="url(#return)" d="m749 135 31 11-372 326-31-11z"/>
+  <path fill="none" stroke="#576567" stroke-opacity=".76" stroke-width="1.3" d="m128 375 378-325 274 96"/>
+  <path fill="none" stroke="url(#rim)" stroke-width="1.9" d="m128 375 280 97 372-326"/>
+  <path fill="none" stroke="#829392" stroke-width="1.1" opacity=".55" d="m680 179 19-17m-12 19 19-17m-12 19 19-17"/>
+  <path fill="none" stroke="#516165" stroke-width="1.2" d="m147 375 80 28m-72-34 22 8"/>
+</svg>

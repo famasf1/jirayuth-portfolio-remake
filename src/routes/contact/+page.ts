@@ -1,5 +1,3 @@
-export const load = () => {
-	return {
-		title: 'Contact | My Portfolio'
-	};
-};
+import { contactPageMeta } from '$lib/metadata';
+
+export const load = () => contactPageMeta();

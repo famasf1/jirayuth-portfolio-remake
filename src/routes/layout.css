@@ -4,6 +4,22 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("$lib/assets/fonts/barlow-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("$lib/assets/fonts/barlow-latin-600-normal.woff2") format("woff2");
+}
+
 :root {
   --radius: 0.625rem;
   --background: oklch(1 0 0);
@@ -40,24 +56,25 @@
 }
 
 .dark {
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
+  color-scheme: dark;
+  --background: #111417;
+  --foreground: #e3e6e2;
+  --card: var(--folio-panel);
+  --card-foreground: var(--foreground);
+  --popover: var(--folio-panel);
+  --popover-foreground: var(--foreground);
+  --primary: var(--folio-mark);
+  --primary-foreground: var(--background);
+  --secondary: var(--folio-panel);
+  --secondary-foreground: var(--foreground);
+  --muted: var(--folio-panel);
+  --muted-foreground: #a3aeae;
+  --accent: var(--folio-selected);
+  --accent-foreground: var(--foreground);
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
+  --border: var(--folio-rule);
+  --input: var(--folio-control-rule);
+  --ring: var(--folio-mark);
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
@@ -71,9 +88,19 @@
   --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.551 0.027 264.364);
+
+  --folio-panel: #191f22;
+  --folio-selected: #26302e;
+  --folio-rule: #343c3e;
+  --folio-control-rule: #687675;
+  --folio-mark: #adc1b5;
+  --site-gutter: clamp(1rem, 4.8vw, 4.25rem);
+  --folio-gap: clamp(1.75rem, 5.4vw, 5rem);
 }
 
 @theme inline {
+  --font-sans: "Barlow", "Trebuchet MS", sans-serif;
+  --font-mono: "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -116,6 +143,183 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans;
+    line-height: 1.5;
+  }
+
+  html {
+    scrollbar-color: var(--folio-control-rule) var(--background);
+  }
+
+  ::selection {
+    background-color: var(--folio-mark);
+    color: var(--background);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--folio-mark);
+    outline-offset: 4px;
+  }
+}
+
+@layer components {
+  .site-width {
+    inline-size: min(74rem, calc(100% - 2 * var(--site-gutter)));
+    margin-inline: auto;
+  }
+
+  .masthead,
+  .primary-nav,
+  .header-actions,
+  .page-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 1.2rem;
+  }
+
+  .masthead {
+    justify-content: space-between;
+    min-block-size: 4.25rem;
+    padding-block: 0.3rem;
+    border-block-end: 1px solid var(--folio-rule);
+  }
+
+  .masthead a,
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+  }
+
+  .header-actions {
+    justify-content: flex-end;
+    gap: 0.25rem 1rem;
+  }
+
+  .wordmark {
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.026em;
+  }
+
+  .primary-nav a {
+    color: var(--muted-foreground);
+  }
+
+  .primary-nav a:hover,
+  .primary-nav a[aria-current="page"],
+  .text-link {
+    color: var(--foreground);
+    text-decoration: underline;
+    text-underline-offset: 0.28em;
+    text-decoration-thickness: 1px;
+  }
+
+  .text-link:hover {
+    color: var(--folio-mark);
+  }
+
+  .skip-link {
+    position: fixed;
+    z-index: 1;
+    inset-block-start: 0.7rem;
+    inset-inline-start: var(--site-gutter);
+    padding: 0.6rem 0.85rem;
+    background: var(--folio-mark);
+    color: var(--background);
+  }
+
+  .skip-link:not(:focus) {
+    clip-path: inset(50%);
+  }
+
+  .site-main {
+    padding-block: clamp(2.25rem, 5.1vw, 4.5rem) clamp(3rem, 7vw, 6rem);
+  }
+
+  .page-title {
+    font-size: clamp(2.9rem, 7.8vw, 6rem);
+    font-weight: 400;
+    line-height: 0.97;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+
+  .title-line {
+    display: block;
+  }
+
+  .group-title {
+    font-size: clamp(1.35rem, 2.1vw, 1.75rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+  }
+
+  .reading-page {
+    display: grid;
+    justify-items: start;
+    gap: 1.15rem;
+    max-inline-size: 67ch;
+  }
+
+  .page-intro {
+    max-inline-size: 47ch;
+    color: var(--muted-foreground);
+    font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+  }
+
+  .page-actions {
+    gap: 0.35rem 1.4rem;
+  }
+
+  .lead-link {
+    gap: 0.6rem;
+    color: var(--folio-mark);
+    font-weight: 600;
+  }
+
+  .index-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-block-size: 2.75rem;
+    padding-block: 0.65rem;
+    border-block-start: 1px solid var(--folio-rule);
+    line-height: 1.22;
+  }
+
+  .index-link:hover {
+    color: var(--folio-mark);
+  }
+
+  .index-link:hover .index-name {
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+  }
+
+  @media (max-width: 47.99rem) {
+    .header-actions {
+      inline-size: 100%;
+      justify-content: space-between;
+    }
+  }
+
+  html[lang="th"] body {
+    line-height: 1.65;
+  }
+
+  html[lang="th"] .page-title,
+  html[lang="th"] .group-title {
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  @media (forced-colors: active) {
+    :focus-visible {
+      outline-color: Highlight;
+    }
   }
 }

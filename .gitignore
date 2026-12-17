@@ -1,0 +1,9 @@
+/node_modules/
+/.svelte-kit/
+/.vite/
+/.vercel/
+/.impeccable/review/
+/playwright-report/
+/test-results/
+/coverage/
+/src/lib/paraglide/

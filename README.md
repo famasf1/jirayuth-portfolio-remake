@@ -11,13 +11,23 @@ A personal portfolio website built with SvelteKit, Svelte 5, Tailwind CSS v4, an
 
 ```bash
 # Install dependencies
-npm install
+npm ci
 
 # Start development server
 npm run dev
 ```
 
 Open http://localhost:5173 to view the site.
+
+## Localization
+
+The SPA uses Paraglide with English and Thai message catalogs in `messages/`. Locale resolution uses saved local storage, browser language preferences, then English. The header language switch preserves the current URL and reloads the page so content and metadata update together.
+
+Paraglide generates `src/lib/paraglide/` during `npm ci` and Vite builds. Generated files are ignored; edit `messages/en.json`, `messages/th.json`, and `src/lib/project-content.ts` instead. To regenerate them after changing messages, run:
+
+```cmd
+npm run i18n:compile
+```
 
 ## Project Structure
 
@@ -118,10 +128,12 @@ Test files live in `src/test/` with `.test.ts` extension.
 Run e2e tests for page interactions:
 
 ```bash
+npx playwright install chromium
 npm run test:e2e
 ```
 
 Test files live in `e2e/` with `.spec.ts` extension.
+Playwright starts its own dev server on port 5174. It does not reuse a running server.
 
 ### Run All Tests
 
@@ -136,6 +148,16 @@ npm run build
 ```
 
 This creates a production build optimized for Vercel deployment.
+
+Run the browser suite against the built site from Windows CMD:
+
+```cmd
+set "PLAYWRIGHT_PREVIEW=1"
+npm run test:e2e
+set "PLAYWRIGHT_PREVIEW="
+```
+
+This starts a separate preview on port 4174.
 
 ## Deployment
 
